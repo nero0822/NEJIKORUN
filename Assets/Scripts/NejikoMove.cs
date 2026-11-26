@@ -78,8 +78,7 @@ public class NejikoMove : MonoBehaviour
             //ネジコの現在の座標+new Vector3(-1.0.0)
             Debug.Log("左に移動");
             this.transform.position = this.transform.position + new Vector3(-1, 0, 0);
-        }
-        else if(playerInput.MoveKeyVector2.x >= 0.3f)
+        }else if (playerInput.MoveKeyVector2.x >= -0.3f)
         {
             isLeftMove = false;
         }
