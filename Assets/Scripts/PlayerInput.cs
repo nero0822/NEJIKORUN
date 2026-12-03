@@ -9,6 +9,7 @@ public class PlayerInput : MonoBehaviour
 
     public Vector2 MoveKeyVector2 = Vector2.zero;
     // 左右のキーがどのくらい押されているのかの値
+    public bool IsJumpActionTriggered => JumpAction.triggered;
     private void Start()
     {
         JumpAction = InputSystem.actions.FindAction("Jump");
@@ -17,10 +18,6 @@ public class PlayerInput : MonoBehaviour
     //1f毎に処理を行う関数
     private void Update()
     {
-        if (JumpAction.triggered)
-        {
-            Debug.Log("じゃーんぷしたよ!");
-        }
         //移動の入力を表示
         //左右上下キーの入力Vector2(2次元方向)で出力
         MoveKeyVector2 = MoveAction.ReadValue<Vector2>();
